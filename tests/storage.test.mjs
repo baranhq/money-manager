@@ -53,7 +53,7 @@ test("corrupted records remain in place until explicit recovery, which preserves
   await assert.rejects(recoverData(), /storage changed/i)
 })
 
-test("site password protects access and optional encrypted storage survives migration, reload and recovery", async () => {
+test("app password protects access and optional encrypted storage survives migration, reload and recovery", async () => {
   const security = await import("../src/lib/storage.ts")
   const password = "a-safe-local-passphrase-for-testing"
   const personalGoal = { id: "personal-pot", name: "Personal reserve", amount: 500, date: "", notes: "private personal note" }

@@ -39,8 +39,8 @@ export function SecuritySettings({ status, onChanged, onLock }: {
 
   const actionCopy = {
     setup: {
-      title: "Set a site password",
-      description: "This password is checked in this browser. There is no password reset: encrypted records cannot be recovered without it, and clearing site data to remove a lock-only password also deletes the records.",
+      title: "Set an app password",
+      description: "This password is checked in this browser. There is no password reset: encrypted records cannot be recovered without it, and clearing browser data to remove a lock-only password also deletes the records.",
       label: "Set password",
     },
     encrypt: {
@@ -50,13 +50,13 @@ export function SecuritySettings({ status, onChanged, onLock }: {
     },
     decrypt: {
       title: "Turn off storage encryption",
-      description: "Your profiles and records will be decrypted back into this browser. The site will still ask for its password when opened.",
+      description: "Your profiles and records will be decrypted back into this browser. The app will still ask for its password when opened.",
       label: "Decrypt stored data",
     },
     remove: {
-      title: "Remove site password",
+      title: "Remove app password",
       description: status.storageEncrypted
-        ? "This removes the site password and decrypts all local records in this browser. Anyone with browser access can then read them."
+        ? "This removes the app password and decrypts all local records in this browser. Anyone with browser access can then read them."
         : "This removes the app lock. Financial data remains in this browser’s storage without encryption.",
       label: "Remove password",
     },
@@ -67,7 +67,7 @@ export function SecuritySettings({ status, onChanged, onLock }: {
       <div className="flex items-start gap-3">
         <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent text-primary"><ShieldCheck size={19} aria-hidden="true" /></span>
         <div className="space-y-1">
-          <h2 className="font-semibold">{status.configured ? "Site password is on" : "No site password"}</h2>
+          <h2 className="font-semibold">{status.configured ? "App password is on" : "No app password"}</h2>
           <p className="text-sm text-muted-foreground">The app asks for this password when opened in this browser. It is a local screen lock, not an online account.</p>
         </div>
       </div>
@@ -79,16 +79,15 @@ export function SecuritySettings({ status, onChanged, onLock }: {
       </div>
       <div className="flex flex-wrap gap-2">
         {status.configured ? <>
-          <Button variant="outline" onClick={onLock}><LockKeyhole /> Lock this site now</Button>
+          <Button variant="outline" onClick={onLock}><LockKeyhole /> Lock the app now</Button>
           <Button variant="outline" onClick={() => setAction(status.storageEncrypted ? "decrypt" : "encrypt")}>
             {status.storageEncrypted ? "Turn off storage encryption" : "Encrypt local storage"}
           </Button>
-          <Button variant="ghost" onClick={() => setAction("remove")}>Remove site password</Button>
-        </> : <Button onClick={() => setAction("setup")}><LockKeyhole /> Set site password</Button>}
+          <Button variant="ghost" onClick={() => setAction("remove")}>Remove app password</Button>
+        </> : <Button onClick={() => setAction("setup")}><LockKeyhole /> Set app password</Button>}
       </div>
     </Card>
-    <p className="text-sm text-muted-foreground">The password screen protects casual access to the app. It cannot protect records from someone who can inspect or change this browser profile or the app itself. There is no password reset. Clearing site data removes a lock-only password but also deletes local records.</p>
-    <p className="text-sm text-muted-foreground">If you open the app over plain HTTP on a network IP, someone who can change that network traffic could replace the page or capture your password. Use HTTPS before relying on password protection.</p>
+    <p className="text-sm text-muted-foreground">The password screen protects casual access to the app. It cannot protect records from someone who can inspect or change this browser profile or the app itself. There is no password reset. Clearing browser data removes a lock-only password but also deletes local records.</p>
 
     {action && <Modal title={actionCopy[action].title} description={actionCopy[action].description} close={cancel} busy={operation.busy}>
       <form className="grid gap-4" onSubmit={event => { event.preventDefault(); void operation.run(save) }}>
@@ -103,7 +102,7 @@ export function SecuritySettings({ status, onChanged, onLock }: {
               <span className="mt-1 block text-muted-foreground">If you lose the password, encrypted records cannot be recovered without it.</span></span>
           </label>
         </>}
-        {action !== "setup" && <Field name="password" label="Current site password" type="password" value={password}
+        {action !== "setup" && <Field name="password" label="Current app password" type="password" value={password}
           onChange={event => setPassword(event.target.value)} autoComplete="current-password" minLength={12} maxLength={128} required />}
         <ErrorText message={operation.error} />
         <FormActions label={actionCopy[action].label} busy={operation.busy} cancel={cancel} disabled={password.length < 12 || (action === "setup" && confirmation.length < 12)} />

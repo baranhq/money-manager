@@ -16,7 +16,7 @@ export class InvalidSnapshot extends Error {
   activeProfileId?: string
 }
 export class EncryptedStorageLocked extends Error {
-  constructor() { super("Local storage is locked. Unlock this site before opening its records.") }
+  constructor() { super("Local storage is locked. Unlock the app before opening its records.") }
 }
 class EncryptionWasEnabled extends Error {}
 
@@ -451,7 +451,7 @@ export async function readSecurityStatus() {
 
 export async function setupSitePassword(password: string, encryptStorage: boolean) {
   validateSitePassword(password)
-  if (await readSecurityConfig()) throw new Error("A site password is already set.")
+  if (await readSecurityConfig()) throw new Error("An app password is already set.")
   const expected = await readStoreImage()
   if (expected.has(securityKey) || expected.has(vaultKey)) throw new Error("Local security settings already exist. Reload this page and try again.")
   const salt = createSalt()
@@ -473,7 +473,7 @@ export async function setupSitePassword(password: string, encryptStorage: boolea
 export async function unlockSitePassword(password: string) {
   lockSite()
   const config = await readSecurityConfig()
-  if (!config) throw new Error("A site password has not been set.")
+  if (!config) throw new Error("An app password has not been set.")
   const key = await verifyPassword(password, config)
   try {
     if (!sameSecurityConfig(await readSecurityConfig(), config)) throw new Error("Local security settings changed in another tab. Reload this page.")
@@ -496,7 +496,7 @@ export function lockSite() {
 
 export async function setLocalStorageEncryption(password: string, encrypt: boolean) {
   const config = await readSecurityConfig()
-  if (!config) throw new Error("Set a site password before changing local storage encryption.")
+  if (!config) throw new Error("Set an app password before changing local storage encryption.")
   const key = await verifyPassword(password, config)
   let retain = false
   try {
