@@ -10,7 +10,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Label } from "@/components/ui/label"
 import { CategoryIcon, Choose, Empty, ErrorText, Field, Menu, Modal, type Commit } from "@/components/shared"
 import { canonicalLocale, currencies, currencyDigits, dateLabel, hasLedgerAmounts, money, type Category, type Currency, type Data, type Kind, type NewProfile, type Profile, type Theme } from "@/lib/finance"
-import { privacyLinks } from "@/lib/privacy-links"
 import { localeOptions, localePresets } from "@/lib/regional-options"
 import type { DataTool } from "@/components/data-tools"
 import { Profiles } from "@/components/profiles"
@@ -172,9 +171,9 @@ export function Settings({ route, data, commit, editCategory, removeCategory, op
           { title: "Accounts", description: "Manage accounts and opening balances.", icon: Wallet, href: "#ledger-accounts" },
           { title: "Categories", description: "Manage expense and income categories.", icon: Tags, href: "#categories" },
           { title: "Data & backup", description: "Back up, import, export or clear data.", icon: Database, href: "#data" },
-          { title: "Security", description: "Set a site password and optionally encrypt this browser’s data.", icon: LockKeyhole, href: "#security" },
+          { title: "Security", description: "Set an app password and optionally encrypt this browser’s data.", icon: LockKeyhole, href: "#security" },
           { title: "Privacy & storage", description: "See what is stored on this device.", icon: ShieldCheck, href: "#storage" },
-          { title: "About & legal", description: "App information, privacy and licences.", icon: Info, href: "#about" },
+          { title: "About & legal", description: "App information and licences.", icon: Info, href: "#about" },
           { title: "Replay app tour", description: "Take a quick look around Money Manager.", icon: CircleHelp, run: replayTour },
         ]} />
       </section>
@@ -219,24 +218,22 @@ export function Settings({ route, data, commit, editCategory, removeCategory, op
     {route === "storage" && <>
       <Card className="gap-2 bg-accent/60 p-5 shadow-none">
         <h2 className="font-semibold">Saved on this device</h2>
-        <p className="text-sm">Profiles, names and avatar choices are saved with your financial records in this browser. The site password is a local app lock. Optional storage encryption keeps all profiles encrypted in browser storage and decrypts them after unlock; without it, records remain readable there. Clearing site data may erase them. Backups do not include profile names or avatars.</p>
+        <p className="text-sm">Profiles, names and avatar choices are saved with your financial records in this browser. The app password is a local app lock. Optional storage encryption keeps all profiles encrypted in browser storage and decrypts them after unlock; without it, records remain readable there. Clearing browser data may erase them. Backups do not include profile names or avatars.</p>
       </Card>
       <Rows rows={[
         { title: "Browser storage details", description: "See what is kept in this browser.", icon: Database, run: () => setNote("storage") },
         { title: "Data & backup", description: "Back up, import, export or clear records.", icon: Download, href: "#data" },
-        { title: "Privacy Policy", description: "Read the privacy notice.", icon: ShieldCheck, href: privacyLinks.en },
       ]} />
     </>}
     {route === "about" && <Rows rows={[
       { title: "About", description: "What the app does and release information.", icon: CircleHelp, run: () => setNote("about") },
-      { title: "Privacy Policy", description: "How your information is handled.", icon: ShieldCheck, href: privacyLinks.en },
       { title: "Licenses", description: "Third-party licences and notices.", icon: Scale, href: "/licenses" },
     ]} />}
     {note && <Modal title={note === "about" ? "About Money Manager" : "Browser storage details"}
       description={note === "about" ? "Version 0.1.0" : "Profile names, avatar choices, transactions, categories, budgets, savings pots, money transfers and preferences are stored in this browser."} close={() => setNote(undefined)}>
       {note === "about" && <BrandLogo />}
       <p className="text-sm">{note === "about" ? "Track income, expenses, budgets and savings in a local ledger on this device." :
-        "The site password is a local screen lock. If optional storage encryption is off, anyone with browser access can read the records in storage. When it is on, the browser keeps encrypted records and needs the password to open them. Keep downloaded backups in a private location."}</p>
+        "The app password is a local screen lock. If optional storage encryption is off, anyone with browser access can read the records in storage. When it is on, the browser keeps encrypted records and needs the password to open them. Keep downloaded backups in a private location."}</p>
       <Button variant="outline" onClick={() => setNote(undefined)}>Close</Button>
     </Modal>}
   </div>

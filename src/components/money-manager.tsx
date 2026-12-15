@@ -92,15 +92,15 @@ function UnlockScreen({ storageEncrypted, busy, error, unlock }: {
     <div className="w-full max-w-sm space-y-5">
       <BrandLogo />
       <div><h1 className="text-3xl font-semibold tracking-tight">Unlock Money Manager</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Enter the site password set for this browser.</p></div>
+        <p className="mt-2 text-sm text-muted-foreground">Enter the app password set for this browser.</p></div>
       <Card className="gap-4 p-5 shadow-none">
         <form className="grid gap-4" onSubmit={event => {
           event.preventDefault()
           void unlock(password).then(opened => { if (opened) setPassword("") })
         }}>
           <div className="grid gap-2">
-            <label htmlFor="site-password" className="text-sm font-medium">Site password</label>
-            <Input id="site-password" type="password" value={password} onChange={event => setPassword(event.target.value)}
+            <label htmlFor="app-password" className="text-sm font-medium">App password</label>
+            <Input id="app-password" type="password" value={password} onChange={event => setPassword(event.target.value)}
               autoComplete="current-password" autoFocus required maxLength={128} />
           </div>
           {error && <p role="alert" className="rounded-md border border-destructive/35 bg-destructive/5 p-3 text-sm text-destructive">{error}</p>}
@@ -110,7 +110,6 @@ function UnlockScreen({ storageEncrypted, busy, error, unlock }: {
       <p className="text-sm text-muted-foreground">{storageEncrypted
         ? "This browser keeps the profiles encrypted in storage and decrypts them after you unlock. The password is not sent to a server."
         : "This password is a local app lock. Browser storage is not encrypted, and this does not create an online account."}</p>
-      <p className="text-sm text-muted-foreground">If you open the app over plain HTTP on a network IP, someone who can change that network traffic could replace the page or capture your password. Use HTTPS before relying on password protection.</p>
     </div>
   </main>
 }
@@ -179,7 +178,7 @@ export function MoneyManager() {
       }
       setLoadError({
         corrupted: error instanceof InvalidSnapshot,
-        text: error instanceof InvalidSnapshot ? error.message : "This browser could not open local storage. Check whether site storage is available, then try again.",
+        text: error instanceof InvalidSnapshot ? error.message : "This browser could not open local storage. Check whether browser storage is available, then try again.",
       })
     }
   }

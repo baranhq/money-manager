@@ -17,7 +17,6 @@ const GeistSans = localFont({
 export const metadata: Metadata = {
   title: { default: "Baran’s Money Manager", template: "%s · Money Manager" },
   description: "Manage transactions, budgets and savings in your browser.",
-  robots: { index: false, follow: false },
 }
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

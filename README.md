@@ -17,9 +17,9 @@
 
 ## Privacy and data
 
-Financial records are stored in IndexedDB in the current browser profile. Money Manager has no online account or bank connection. It does not sync data between devices, and it does not send financial records, imported files or the app password to an app server. Clearing the browser’s site data can remove local records, so make a backup before changing browsers or devices or clearing storage.
+Financial records are stored in IndexedDB in the current browser profile. Money Manager has no online account or bank connection. It does not sync data between devices, and it does not upload financial records, imported files or the app password. Clearing browser data can remove local records, so make a backup before changing browsers or devices or clearing storage. Encrypted browser records cannot be recovered without that password; keep downloaded backups and exports private.
 
-The website’s hosting and delivery providers may process technical request information. The shared privacy policy is maintained on the landing website in [English](https://moneymanager.baranhq.com/privacy), [Bulgarian](https://moneymanager.baranhq.com/bg/privacy) and [Turkish](https://moneymanager.baranhq.com/tr/privacy). Use HTTPS for network deployments before relying on the app password. Encrypted browser records cannot be recovered without that password; keep downloaded backups and exports private.
+The app is intended to run locally on this computer. Settings → Privacy & storage explains what is kept in the browser.
 
 ## Run locally
 
@@ -29,15 +29,10 @@ Requires Node.js 24 or later and npm.
 git clone https://github.com/baranhq/money-manager.git
 cd money-manager
 npm ci
-npm run dev
+npm run local
 ```
 
-Open [http://localhost:3000](http://localhost:3000). To run a production build locally:
-
-```sh
-npm run build
-npm start
-```
+Open [http://localhost:3000](http://localhost:3000). `npm run local` builds the app and starts it on this computer only. For development with hot reload, use `npm run dev` instead; the development and start scripts both bind to `127.0.0.1`.
 
 ## Technology
 

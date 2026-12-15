@@ -67,6 +67,18 @@ test("amounts, transaction search, edit and removal persist across reload withou
   expect(external).toEqual([])
 })
 
+test("website privacy redirects are gone and settings only keeps local privacy details", async ({ page }) => {
+  for (const path of ["/privacy", "/bg/privacy", "/tr/privacy"]) {
+    expect((await page.request.get(path)).status()).toBe(404)
+  }
+  await page.goto("/#storage")
+  await expect(page.getByRole("heading", { name: "Privacy & storage", exact: true })).toBeVisible()
+  await expect(page.getByRole("link", { name: /Privacy Policy/ })).toHaveCount(0)
+  await page.goto("/#about")
+  await expect(page.getByRole("heading", { name: "About & legal", exact: true })).toBeVisible()
+  await expect(page.getByRole("link", { name: /Privacy Policy/ })).toHaveCount(0)
+})
+
 test("empty budgets and savings each offer one first action without placeholder summaries", async ({ page }, info) => {
   await page.setViewportSize(desktop)
   await page.goto("/#budgets")
@@ -194,38 +206,38 @@ test("backup review, duplicate merge, incompatible-file rejection and typed rest
   await expect(page.getByRole("table").getByRole("button", { name: /Backup entry/ }).first()).toBeVisible()
 })
 
-test("site password locks on reload and encrypted local records reopen only after unlock", async ({ page }) => {
+test("app password locks on reload and encrypted local records reopen only after unlock", async ({ page }) => {
   await page.setViewportSize(mobile)
   await page.addInitScript(() => Object.defineProperty(window, "isSecureContext", { configurable: true, value: false }))
   await page.goto("/#security")
   await expect(page.getByRole("heading", { name: "Security" })).toBeVisible()
-  await page.getByRole("button", { name: "Set site password" }).click()
-  const dialog = page.getByRole("dialog", { name: "Set a site password" })
+  await page.getByRole("button", { name: "Set app password" }).click()
+  const dialog = page.getByRole("dialog", { name: "Set an app password" })
   await dialog.getByLabel("New password · at least 12 characters").fill("local security passphrase 2026")
   await dialog.getByLabel("Confirm password").fill("local security passphrase 2026")
   await dialog.getByRole("checkbox", { name: /Also encrypt this browser’s stored data/ }).check()
   await dialog.getByRole("button", { name: "Set password" }).click()
   await expect(page.getByText(/Encrypted in this browser/)).toBeVisible()
 
-  await page.getByRole("button", { name: "Lock this site now" }).click()
+  await page.getByRole("button", { name: "Lock the app now" }).click()
   await expect(page.getByRole("heading", { name: "Unlock Money Manager" })).toBeVisible()
-  await page.getByLabel("Site password").fill("incorrect passphrase")
+  await page.getByLabel("App password").fill("incorrect passphrase")
   await page.getByRole("button", { name: "Unlock" }).click()
   await expect(page.getByText("That password did not unlock Money Manager.", { exact: true })).toBeVisible()
-  await page.getByLabel("Site password").fill("local security passphrase 2026")
+  await page.getByLabel("App password").fill("local security passphrase 2026")
   await page.getByRole("button", { name: "Unlock" }).click()
   await expect(page.getByRole("heading", { name: "Security" })).toBeVisible()
 
   await page.reload()
   await expect(page.getByRole("heading", { name: "Unlock Money Manager" })).toBeVisible()
-  await page.getByLabel("Site password").fill("local security passphrase 2026")
+  await page.getByLabel("App password").fill("local security passphrase 2026")
   await page.getByRole("button", { name: "Unlock" }).click()
   await expect(page.getByRole("heading", { name: "Security" })).toBeVisible()
   await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Overview" }).click()
   await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible()
 })
 
-test("setting or unlocking the site password locks other open tabs", async ({ page }) => {
+test("setting or unlocking the app password locks other open tabs", async ({ page }) => {
   const otherTab = await page.context().newPage()
   await page.goto("/#security")
   await expect(page.getByRole("heading", { name: "Security" })).toBeVisible()
@@ -233,19 +245,19 @@ test("setting or unlocking the site password locks other open tabs", async ({ pa
   await expect(otherTab.getByRole("heading", { name: "Overview" })).toBeVisible()
 
   const password = "shared-browser passphrase 2026"
-  await page.getByRole("button", { name: "Set site password" }).click()
-  const dialog = page.getByRole("dialog", { name: "Set a site password" })
+  await page.getByRole("button", { name: "Set app password" }).click()
+  const dialog = page.getByRole("dialog", { name: "Set an app password" })
   await dialog.getByLabel("New password · at least 12 characters").fill(password)
   await dialog.getByLabel("Confirm password").fill(password)
   await dialog.getByRole("button", { name: "Set password" }).click()
   await expect(otherTab.getByRole("heading", { name: "Unlock Money Manager" })).toBeVisible()
 
-  await otherTab.getByLabel("Site password").fill(password)
+  await otherTab.getByLabel("App password").fill(password)
   await otherTab.getByRole("button", { name: "Unlock" }).click()
   await expect(otherTab.getByRole("heading", { name: "Overview" })).toBeVisible()
   await expect(page.getByRole("heading", { name: "Unlock Money Manager" })).toBeVisible()
 
-  await page.getByLabel("Site password").fill(password)
+  await page.getByLabel("App password").fill(password)
   await page.getByRole("button", { name: "Unlock" }).click()
   await expect(page.getByRole("heading", { name: "Security" })).toBeVisible()
   await expect(otherTab.getByRole("heading", { name: "Unlock Money Manager" })).toBeVisible()

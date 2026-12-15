@@ -70,7 +70,7 @@ test("native and insecure-context password derivation produce the same key", asy
   }
 })
 
-test("site password validation requires a passphrase and bounds its size", () => {
+test("app password validation requires a passphrase and bounds its size", () => {
   assert.throws(() => validateSitePassword("short"), /12 characters/i)
   assert.throws(() => validateSitePassword("x".repeat(129)), /128 characters/i)
   assert.equal(validateSitePassword("   long enough passphrase   "), "   long enough passphrase   ")
